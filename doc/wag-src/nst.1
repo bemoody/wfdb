@@ -106,6 +106,29 @@ without the \fB-p\fR option to obtain a standard protocol annotation file.
 The standard file can be converted to text by \fBrdann\fR(1), edited as
 needed using any text editor, and converted back into annotation file format
 by \fBwrann\fR(1).
+.SS Calibration of the output signals
+\fBnst\fR removes any ADC zero offset from each clean signal before adding
+noise.  It subtracts the \fIADC zero\fR given in the header of the clean
+record from every sample, and the header of the output record specifies an
+ADC zero of 0.  The other calibration fields (gain, baseline, units, and ADC
+resolution) are copied from the clean record unchanged;  in particular, the
+baseline is \fInot\fR adjusted to compensate for the subtraction.
+.PP
+If the baseline of the clean record is the same as its ADC zero, as in
+MIT-BIH Arrhythmia Database record \fI118\fR (gain 200 adu/mV, baseline and ADC
+zero both 1024), the baseline of the output record differs from its ADC
+zero, and physical values calculated from the output record using
+(\fIsample\fR \- \fIbaseline\fR) / \fIgain\fR are lower than those of the clean
+record by \fIADC zero\fR / \fIgain\fR.  During the initial noise-free
+period, the digital samples of record \fI118e24\fR in the Noise Stress Test
+Database are exactly 1024 lower than those of record \fI118\fR, so its
+physical values are 5.12 mV lower.  The offsets, \fIb\fR, described above are
+recalculated whenever the gains change, so the difference between the output
+and clean signals is not constant for the rest of the record.
+.PP
+Applications that compare the output record with the clean record should
+read the baseline and ADC zero from each header, and should not assume that
+the two are equal.
 .SS Signal-to-noise ratios
 It is useful to characterize the noise level in a noise stress test in terms
 of the signal-to-noise ratio (SNR) during the noisy segments.  SNR is commonly
