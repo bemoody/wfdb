@@ -662,7 +662,7 @@ void gqrs(WFDB_Time from, WFDB_Time to)
 	if (p->time >= annot.time + rrmin && p->time < tf && peaktype(p) == 1) {
 	    annot.anntyp = NORMAL;
 	    annot.chan = sig;
-	    annot.time = p->time;
+	    annot.time = p->time - dt2;
 	    putann(0, &annot);
 	}
     }
