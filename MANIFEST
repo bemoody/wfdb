@@ -96,6 +96,8 @@ checkpkg/expected/lcheck.log-NETFILES
 checkpkg/expected/lcheck.log-no-NETFILES
 checkpkg/expected/mfilt.dat
 checkpkg/expected/mfilt.hea
+checkpkg/expected/mfiltend.dat
+checkpkg/expected/mfiltend.hea
 checkpkg/expected/pschart.ps
 checkpkg/expected/psfd.ps
 checkpkg/expected/rdann.out

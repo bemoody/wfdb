@@ -87,7 +87,7 @@ char *argv[];
 	}
     }
     if (to <= 0L) to = t + flen - median;
-    for (; t < to; t++)
+    for (t++; t < to; t++)	/* the output for time t is already written */
 	(void)putvec(vout);	/* pad output to length of input record */
     (void)fprintf(stderr, "\n");
     if (nrec) (void)newheader(nrec);
