@@ -46,6 +46,7 @@ int argc;
 char *argv[];
 {
     int f, i = 0, j, s;
+    double sum;
     void init();
 
     init(argc, argv);	/* read and interpret command line */
@@ -56,11 +57,16 @@ char *argv[];
 	}
 	if (++i >= flen)
 	    i = 0;
-	for (s = 0, j = i; s < nsig; s++)
-	    for (f = vout[s] = 0; f < flen; f++) {
-		vout[s] += c[f]*vin[j][s];
+	for (s = 0, j = i; s < nsig; s++) {
+	    /* Accumulate in double and round once, so that fractions are not
+	       lost after each coefficient. */
+	    for (f = 0, sum = 0.0; f < flen; f++) {
+		sum += c[f]*vin[j][s];
 		if (++j >= flen) j = 0;
 	    }
+	    if (sum >= 0) vout[s] = (int)(sum + 0.5);
+	    else vout[s] = (int)(sum - 0.5);
+	}
 	if (ro) {
 	    for (s = 0; s < nsig; s++)
 		if (vout[s] < 0) vout[s] = -vout[s];
