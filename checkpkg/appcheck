@@ -265,6 +265,20 @@ do
   TESTS=`expr $TESTS + 1`
 done
 
+echo Testing fir with fractional coefficients ...
+$BINDIR/fir$exe -i 100s -n firfrac -f 10 -t 15 -c -.2 -.2 .8 -.2 -.2
+for F in firfrac.dat firfrac.hea
+do
+  if ( ./checkfile $F )
+  then
+    PASS=`expr $PASS + 1`
+    rm -f $F
+  else
+    FAIL=`expr $FAIL + 1`
+  fi
+  TESTS=`expr $TESTS + 1`
+done
+
 echo Testing ihr ...
 F=ihr.out
 $BINDIR/ihr$exe -r 100s -a atr >$F

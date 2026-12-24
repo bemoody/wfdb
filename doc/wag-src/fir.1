@@ -60,6 +60,10 @@ Unless the \fB-C\fR option is used, the \fB-c\fR argument should appear at the
 end of the option list.  Filter coefficients are real numbers separated by
 spaces;  the last coefficient is applied to the most recent input sample.
 .PP
+Each output sample is the sum of the products of the coefficients and the input
+samples, rounded to the nearest integer (halfway cases are rounded away from
+zero).
+.PP
 In the present implementation, the same filter is applied to each input signal.
 If the output record header file specifies fewer signals than are present in
 the input, any extra input signals are discarded.

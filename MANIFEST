@@ -90,6 +90,8 @@ checkpkg/expected/bxb.out
 checkpkg/expected/ecgeval.out
 checkpkg/expected/fir.dat
 checkpkg/expected/fir.hea
+checkpkg/expected/firfrac.dat
+checkpkg/expected/firfrac.hea
 checkpkg/expected/ihr.out
 checkpkg/expected/lcheck_cal
 checkpkg/expected/lcheck.log-NETFILES
