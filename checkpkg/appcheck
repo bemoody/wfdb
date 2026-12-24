@@ -291,6 +291,20 @@ do
   TESTS=`expr $TESTS + 1`
 done
 
+echo Testing mfilt padding at the end of the input ...
+$BINDIR/mfilt$exe -l 5 -i 100s -n mfiltend -f 59 2>mfilt.log
+for F in mfiltend.dat mfiltend.hea
+do
+  if ( ./checkfile $F )
+  then
+    PASS=`expr $PASS + 1`
+    rm -f $F mfilt.log
+  else
+    FAIL=`expr $FAIL + 1`
+  fi
+  TESTS=`expr $TESTS + 1`
+done
+
 echo Testing mrgann ...
 F=100s.mrg
 cp expected/100s.qrs expected/100s.wqrs .
